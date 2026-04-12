@@ -54,6 +54,7 @@ The platform includes dashboards, transaction management, smart insights, behavi
 | **AI Financial Advisor**       | Chat-based conversational AI giving personalized financial advice based on user data        |
 | **Loan Eligibility Simulator** | EMI calculator with loan eligibility verdict based on FOIR (Fixed Obligations Income Ratio) |
 | **Smart Insights**             | ML-powered pattern detection (spending anomalies, seasonal trends, behaviour signals)       |
+| **Subscription Analyzer**      | Automatic detection of recurring payments with cost optimization insights and predictions   |
 | **Behaviour Analysis**         | Discipline scoring (0-100), spending volatility tracking, 14 behaviour signals monitoring   |
 | **Influence Map**              | Network visualization of spending influences and triggers                                   |
 | **Reports & Audit**            | Exportable financial reports, transparency logs, audit trails                               |
