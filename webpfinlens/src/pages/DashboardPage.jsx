@@ -37,7 +37,7 @@ export default function DashboardPage() {
           score: Math.round(scoreRes.score),
           saveRatio: scoreRes.saveRatio,
         });
-      } catch (e) {
+      } catch {
         setError('Could not load dashboard data. Add a few transactions in Transactions page.');
       }
     })();

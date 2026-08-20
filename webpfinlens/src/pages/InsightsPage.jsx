@@ -67,7 +67,6 @@ const CatBadge = ({ cat, size = 36 }) => {
 export default function InsightsPage() {
   const [summary, setSummary] = useState(null);
   const [catCuts, setCatCuts] = useState({});
-  const [allItems, setAllItems] = useState([]);
   const [subscriptions, setSubscriptions] = useState([]);
   const [subMetrics, setSubMetrics] = useState(null);
   const [expandedSub, setExpandedSub] = useState(null);
@@ -76,7 +75,6 @@ export default function InsightsPage() {
     (async () => {
       try {
         const items = await getTransactions();
-        setAllItems(items);
         const agg = summarizeTransactions(items);
         const score = computeDisciplineScore(agg);
         const topCategories = Object.entries(agg.catSpend).sort((a, b) => b[1] - a[1]).slice(0, 6);

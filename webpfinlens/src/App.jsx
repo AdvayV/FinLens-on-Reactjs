@@ -1,25 +1,31 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
+import { useAuth } from './context/auth-context';
 import Layout from './components/Layout';
-import LoginPage from './pages/LoginPage';
-import DashboardPage from './pages/DashboardPage';
-import TransactionsPage from './pages/TransactionsPage';
-import InsightsPage from './pages/InsightsPage';
-import LoanPage from './pages/LoanPage';
-import AdvisorPage from './pages/AdvisorPage';
-import BehaviourPage from './pages/BehaviourPage';
-import ReportsPage from './pages/ReportsPage';
-import InfluencePage from './pages/InfluencePage';
+import ErrorBoundary from './components/ErrorBoundary';
+
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const TransactionsPage = lazy(() => import('./pages/TransactionsPage'));
+const InsightsPage = lazy(() => import('./pages/InsightsPage'));
+const LoanPage = lazy(() => import('./pages/LoanPage'));
+const AdvisorPage = lazy(() => import('./pages/AdvisorPage'));
+const BehaviourPage = lazy(() => import('./pages/BehaviourPage'));
+const ReportsPage = lazy(() => import('./pages/ReportsPage'));
+const InfluencePage = lazy(() => import('./pages/InfluencePage'));
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, status } = useAuth();
+  if (status === 'loading') return <div className="route-status">Loading FinLens…</div>;
   return isAuthenticated ? children : <Navigate to="/login" replace />;
 }
 
 function AppRoutes() {
   return (
-    <Routes>
+    <Suspense fallback={<div className="route-status">Loading page…</div>}>
+      <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route
         element={
@@ -39,16 +45,19 @@ function AppRoutes() {
         <Route path="/influence" element={<InfluencePage />} />
       </Route>
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 
 export default function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
-        <AppRoutes />
-      </BrowserRouter>
+      <ErrorBoundary>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </ErrorBoundary>
     </AuthProvider>
   );
 }

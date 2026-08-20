@@ -20,7 +20,6 @@ const categoryIcons = {
 
 export default function BehaviourPage() {
   const [metrics, setMetrics] = useState(null);
-  const [allItems, setAllItems] = useState([]);
   const [activeTab, setActiveTab] = useState('analysis'); // 'analysis' or 'simulator'
   
   // What-If Simulator state
@@ -31,7 +30,6 @@ export default function BehaviourPage() {
     (async () => {
       try {
         const txs = await getTransactions();
-        setAllItems(txs);
         const agg = summarizeTransactions(txs);
         const score = computeDisciplineScore(agg);
         setMetrics({
@@ -333,7 +331,7 @@ export default function BehaviourPage() {
         <div className="stat" style={{ marginTop: 0 }}>
           <span className="stat-title">📈 Score Breakdown</span>
           <div style={{ marginTop: 16 }}>
-            {scoreItems.map((s, i) => (
+            {scoreItems.map((s) => (
               <div key={s.name} style={{ marginBottom: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

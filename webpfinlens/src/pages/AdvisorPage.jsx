@@ -52,7 +52,7 @@ import { computeDisciplineScore, summarizeTransactions, BUDGETS } from '../utils
 
 // Precoded AI responses based on financial data
 const generateBudgetAdvice = (snapshot) => {
-  const { income, expense, saveRatio, score } = snapshot;
+  const { income, expense, saveRatio } = snapshot;
   const savings = income - expense;
   const expenseRatio = income > 0 ? ((expense / income) * 100).toFixed(1) : 0;
   
@@ -66,7 +66,7 @@ const generateBudgetAdvice = (snapshot) => {
 };
 
 const generateSavingsGoal = (snapshot) => {
-  const { income, expense, score } = snapshot;
+  const { income, expense } = snapshot;
   const currentSavings = income - expense;
   const idealSavings = income * 0.2;
   const emergencyFund = expense * 6;
@@ -75,7 +75,7 @@ const generateSavingsGoal = (snapshot) => {
 };
 
 const generateSpendingAnalysis = (snapshot) => {
-  const { income, expense, score } = snapshot;
+  const { expense, score } = snapshot;
   const categories = [
     { name: 'Rent/Housing', percent: 30, ideal: 30 },
     { name: 'Food & Groceries', percent: 20, ideal: 15 },
@@ -106,8 +106,6 @@ const generateInfluenceInsights = (snapshot, influenceData) => {
     .slice(0, 5);
   
   const topCategory = sortedCategories[0];
-  const secondCategory = sortedCategories[1];
-  const thirdCategory = sortedCategories[2];
   
   // Calculate influence percentages (same as D3.js graph)
   const categoryInsights = sortedCategories.map(([cat, amount]) => {

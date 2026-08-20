@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/auth-context';
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -44,8 +44,8 @@ export default function LoginPage() {
       setError('Passwords do not match');
       return;
     }
-    if (registerForm.password.length < 6) {
-      setError('Password must be at least 6 characters');
+    if (registerForm.password.length < 8) {
+      setError('Password must be at least 8 characters');
       return;
     }
     setBusy(true);

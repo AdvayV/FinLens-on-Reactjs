@@ -50,7 +50,7 @@ function parseDate(dateStr) {
   if (!Number.isNaN(isoAttempt.valueOf()) && /^\d{4}/.test(s)) return isoAttempt;
 
   // DD-MM-YYYY or DD/MM/YYYY
-  const ddmmyyyy = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  const ddmmyyyy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
   if (ddmmyyyy) {
     return new Date(
       `${ddmmyyyy[3]}-${ddmmyyyy[2].padStart(2, '0')}-${ddmmyyyy[1].padStart(2, '0')}`,

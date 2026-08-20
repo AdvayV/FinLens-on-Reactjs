@@ -127,7 +127,7 @@ export default function InfluencePage() {
 
         setGraph({ nodes: [...baseNodes, ...catNodes, ...externalNodes], links: [...links, ...extLinks] });
         setError('');
-      } catch (e) {
+      } catch {
         setError('Could not load influence data.');
       }
     })();
@@ -143,10 +143,11 @@ export default function InfluencePage() {
 
   useEffect(() => {
     if (!ref.current || graph.nodes.length === 0) return;
+    const container = ref.current;
     const width = 980;
     const height = 560;
     const svg = d3
-      .select(ref.current)
+      .select(container)
       .append('svg')
       .attr('viewBox', `0 0 ${width} ${height}`)
       .attr('width', '100%')
@@ -243,7 +244,7 @@ export default function InfluencePage() {
 
     return () => {
       simulation.stop();
-      d3.select(ref.current).selectAll('*').remove();
+      d3.select(container).selectAll('*').remove();
     };
   }, [graph]);
 

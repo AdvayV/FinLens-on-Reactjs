@@ -33,7 +33,7 @@ function safeDateParse(dateStr) {
   const isoAttempt = new Date(s);
   if (!Number.isNaN(isoAttempt.valueOf()) && /^\d{4}/.test(s)) return isoAttempt;
   
-  const ddmmyyyy = s.match(/^(\d{1,2})[\-\/](\d{1,2})[\-\/](\d{4})$/);
+  const ddmmyyyy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
   if (ddmmyyyy) {
     return new Date(`${ddmmyyyy[3]}-${ddmmyyyy[2].padStart(2, '0')}-${ddmmyyyy[1].padStart(2, '0')}`);
   }
@@ -61,7 +61,7 @@ export default function TransactionsPage() {
       try {
         const data = await getTransactions();
         setItems(data);
-      } catch (e) {
+      } catch {
         setError('Could not load transactions.');
       }
     })();
@@ -123,7 +123,7 @@ export default function TransactionsPage() {
       setStatus('✓ Transaction added successfully');
       setShowForm(false);
       setTimeout(() => setStatus(''), 3000);
-    } catch (err) {
+    } catch {
       setError('Could not add transaction.');
     }
   };
@@ -135,7 +135,7 @@ export default function TransactionsPage() {
       setItems((prev) => prev.filter((t) => t._id !== id));
       setStatus('✓ Transaction deleted');
       setTimeout(() => setStatus(''), 3000);
-    } catch (err) {
+    } catch {
       setError('Could not delete transaction.');
     }
   };
@@ -150,7 +150,7 @@ export default function TransactionsPage() {
       const fresh = await getTransactions();
       setItems(fresh);
       setTimeout(() => setStatus(''), 3000);
-    } catch (err) {
+    } catch {
       setError('CSV upload failed.');
     } finally {
       e.target.value = '';
@@ -169,7 +169,6 @@ export default function TransactionsPage() {
       onClick={() => setCurrentPage(page)}
       style={{
         padding: '8px 14px',
-        border: 'none',
         borderRadius: 8,
         background: active ? 'var(--gradient-primary)' : 'white',
         color: active ? 'white' : 'var(--text-secondary)',

@@ -1,54 +1,64 @@
-import { createContext, useContext, useMemo, useState } from 'react';
-import { loginUser, registerUser } from '../services/authService';
-
-const AuthContext = createContext(null);
+import { useEffect, useMemo, useState } from 'react';
+import { getCurrentUser, loginUser, logoutUser, registerUser } from '../services/authService';
+import { AuthContext } from './auth-context';
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(localStorage.getItem('token') || '');
-  const [user, setUser] = useState(() => {
-    const raw = localStorage.getItem('user');
-    return raw ? JSON.parse(raw) : null;
-  });
+  const [user, setUser] = useState(null);
+  const [status, setStatus] = useState('loading');
+  const isAuthenticated = status === 'authenticated';
 
-  const isAuthenticated = Boolean(token);
+  useEffect(() => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    getCurrentUser()
+      .then(({ user: currentUser }) => {
+        setUser(currentUser);
+        setStatus('authenticated');
+      })
+      .catch(() => setStatus('anonymous'));
+  }, []);
+
+  useEffect(() => {
+    const clearExpiredSession = () => {
+      setUser(null);
+      setStatus('anonymous');
+    };
+    window.addEventListener('auth:expired', clearExpiredSession);
+    return () => window.removeEventListener('auth:expired', clearExpiredSession);
+  }, []);
 
   const login = async (payload) => {
     const data = await loginUser(payload);
-    setToken(data.token);
     setUser(data.user);
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    setStatus('authenticated');
     return data;
   };
 
   const register = async (payload) => {
     const data = await registerUser(payload);
-    setToken(data.token);
     setUser(data.user);
-    localStorage.setItem('token', data.token);
-    localStorage.setItem('user', JSON.stringify(data.user));
+    setStatus('authenticated');
     return data;
   };
 
-  const logout = () => {
-    setToken('');
-    setUser(null);
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
+  const logout = async () => {
+    try {
+      await logoutUser();
+    } finally {
+      setStatus('anonymous');
+      setUser(null);
+    }
   };
 
   const clearAuth = () => {
-    logout();
+    setUser(null);
+    setStatus('anonymous');
   };
 
   const value = useMemo(
-    () => ({ token, user, isAuthenticated, login, register, logout, clearAuth }),
-    [token, user, isAuthenticated]
+    () => ({ user, status, isAuthenticated, login, register, logout, clearAuth }),
+    [user, status, isAuthenticated]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }
