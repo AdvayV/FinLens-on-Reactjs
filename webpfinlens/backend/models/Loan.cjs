@@ -9,6 +9,7 @@ const loanSchema = new mongoose.Schema({
   foir: { type: Number, required: true, min: 0 },
   maxEligible: { type: Number, required: true, min: 0 },
   verdict: { type: String, required: true, enum: ['Eligible', 'Conditional', 'Rejected'] },
+  calculationSource: { type: String, enum: ['server', 'client-reported'] },
   date: { type: Date, default: Date.now },
 });
 

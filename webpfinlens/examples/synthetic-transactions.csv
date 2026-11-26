@@ -1,0 +1,13 @@
+Date,Description,Category,Type,Amount
+2026-08-01,Sample salary,Salary,Income,80000
+2026-08-02,Sample rent,Housing,Expense,18000
+2026-08-05,Sample music subscription,Entertainment,Expense,199
+2026-08-13,Sample groceries,Food & Dining,Expense,1250
+2026-09-01,Sample salary,Salary,Income,80000
+2026-09-02,Sample rent,Housing,Expense,18000
+2026-09-05,Sample music subscription,Entertainment,Expense,199
+2026-09-12,Sample electricity,Utilities,Expense,990
+2026-10-01,Sample salary,Salary,Income,80000
+2026-10-02,Sample rent,Housing,Expense,18000
+2026-10-05,Sample music subscription,Entertainment,Expense,199
+2026-10-14,Sample train ticket,Travel,Expense,1800

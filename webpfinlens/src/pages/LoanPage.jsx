@@ -50,13 +50,12 @@ export default function LoanPage() {
     setResult(metrics);
     try {
       await createLoan({
+        income: Number(income),
         amount: Number(amount),
-        rate: metrics.baseRate,
         tenure: Number(tenure),
-        emi: Math.round(metrics.emi),
-        foir: Number(metrics.foir.toFixed(1)),
-        maxEligible: Math.round(metrics.maxEligible),
-        verdict: metrics.verdict,
+        credit,
+        dependents,
+        disciplineScore: discipline,
       });
       setStatus('✓ Loan assessment saved successfully');
     } catch {
@@ -92,7 +91,8 @@ export default function LoanPage() {
 
   return (
     <section>
-      <h2 className="page-title">Loan Eligibility</h2>
+      <h2 className="page-title">Loan Eligibility Simulator</h2>
+      <p>Explore repayment scenarios using FinLens’s educational affordability model.</p>
       <div className="loan-grid">
         <article className="card loan-panel">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
@@ -240,7 +240,7 @@ export default function LoanPage() {
                   color: result.verdict === 'Eligible' ? '#059669' : '#dc2626',
                   marginBottom: 4,
                 }}>
-                  {result.verdict === 'Eligible' ? 'Eligible for Loan' : 'High Rejection Risk'}
+                  {result.verdict === 'Eligible' ? 'Within affordability threshold' : 'Above affordability threshold'}
                 </div>
                 <p className="muted" style={{ margin: 0, fontSize: 13 }}>
                   Based on income ₹{Number(income).toLocaleString('en-IN')} & discipline score {Math.round(discipline)}
