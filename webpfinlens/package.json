@@ -12,6 +12,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "test": "node --test backend/tests/*.test.cjs",
+    "test:integration": "node --test backend/integration/*.test.cjs",
     "check": "npm run lint && npm run test && npm run build",
     "preview": "vite preview",
     "server": "node backend/server.cjs",

@@ -12,7 +12,19 @@ cd FinLens-on-Reactjs/webpfinlens
 npm ci
 ```
 
-Copy `.env.example` to `.env` (`Copy-Item .env.example .env` in PowerShell). Set a unique `JWT_SECRET` of at least 32 characters and use the local MongoDB URI in the example, or your own development instance.
+If you already have MongoDB listening on `127.0.0.1:27017`, use it. With Docker running, you can also start a disposable database with:
+
+```bash
+docker run -d --rm --name finlens-demo-mongo -p 127.0.0.1:27017:27017 mongo:8.0
+```
+
+Stopping that container removes its demo data.
+
+Copy `.env.example` to `.env` (`Copy-Item .env.example .env` in PowerShell) and keep the example's loopback MongoDB URI. Generate a local signing secret and put the result in `JWT_SECRET`:
+
+```bash
+node -p "require('node:crypto').randomBytes(32).toString('hex')"
+```
 
 ```bash
 npm run dev:all
@@ -30,6 +42,6 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the module boundaries.
 
 ## Verification
 
-Run `npm run check` from `webpfinlens` to lint, test, and build. [GitHub Actions](https://github.com/AdvayV/FinLens-on-Reactjs/actions/workflows/ci.yml)
+Run `npm run check` from `webpfinlens` to lint, run unit tests, and build. With local MongoDB running, `npm run test:integration` checks readiness, login, CSV import, loan simulation, and account isolation using a disposable database. GitHub Actions starts its own MongoDB container for that test. [GitHub Actions](https://github.com/AdvayV/FinLens-on-Reactjs/actions/workflows/ci.yml)
 
 Keep `.env` files local. Serve the application over HTTPS in production.

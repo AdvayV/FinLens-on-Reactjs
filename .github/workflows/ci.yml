@@ -11,6 +11,16 @@ permissions:
 jobs:
   quality:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:8.0
+        ports:
+          - 27017/tcp
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'quit(db.runCommand({ping: 1}).ok ? 0 : 1)'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
     defaults:
       run:
         working-directory: webpfinlens
@@ -23,3 +33,7 @@ jobs:
           cache-dependency-path: webpfinlens/package-lock.json
       - run: npm ci
       - run: npm run check
+      - name: Test with MongoDB
+        run: npm run test:integration
+        env:
+          FINLENS_TEST_MONGODB_URI: mongodb://127.0.0.1:${{ job.services.mongo.ports[27017] }}
